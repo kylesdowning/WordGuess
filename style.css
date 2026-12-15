@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    background-color: #1e1e1e;
+    color: white;
+    padding: 10px;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    transition: all 0.6s ease;
+    border-radius: 10px;
+}
+
+a:hover {
+    color: #6aaa64;
+    font-size: 35px;
+}
+
+hr {
+    width: 80%;
+    margin: 8px auto;
+    border: none;
+    border-top: 1px solid #444;
+}
+
+#title {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 5px 0;
+    color: #6aaa64;
+}
+
+
+#board {
+    width: 350px;
+    margin: 5px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #2a2a2a;
+}
+
+#game-status {
+    margin: 1px 0;
+    min-height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#answer {
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 24px;
+    margin: 2px 0;
+    animation: slideInDown 0.6s ease-out;
+}
+
+#keyboard {
+    width: 100%;
+    max-width: 450px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 5px auto;
+    gap: 1px;
+    padding: 2px;
+}
+
+.r1, .r2, .r3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 1px;
+}
+
+
+/* Letter tiles */
+.tile {
+    border: 2px solid #555;
+    width: 56px;
+    height: 56px;
+    margin: 2px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 4px;
+    background-color: #3a3a3a;
+    transition: all 0.1s ease;
+}
+
+.t1 {
+    margin: 1px;
+    font-size: 12px;
+    background-color: #818384;
+    border: 0;
+    border-radius: 6px;
+    padding: 0;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+}
+
+.t1:hover {
+    background-color: #9a9b9d;
+}
+
+.t1:active {
+    background-color: #858586;
+}
+
+.r1 .t1, .r2 .t1, .r3 .t1 {
+    width: 42px;
+    height: 42px;
+    font-size: 12px;
+}
+
+#enter, #backspace {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+}
+
+
+/* Resultant tile from input */
+
+.present {
+    background-color: #c9b458 !important;
+    color: white;
+    animation: flip-present 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    border-color: #c9b458 !important;
+    border: 2px solid #c9b458 !important;
+}
+
+.absent {
+    background-color: #424242 !important;
+    color: white;
+    animation: flip-absent 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    border-color: #424242 !important;
+    border: 2px solid #424242 !important;
+}
+
+.correct {
+    background-color: #538d4e !important;
+    color: white;
+    border-color: #538d4e !important;
+    animation: flip-correct 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    border: 2px solid #538d4e !important;
+}
+
+@keyframes flip-correct {
+    0% {
+        background-color: #3a3a3a;
+    }
+    100% {
+        background-color: #538d4e;
+    }
+}
+
+@keyframes flip-present {
+    0% {
+        background-color: #3a3a3a;
+    }
+    100% {
+        background-color: #c9b458;
+    }
+}
+
+@keyframes flip-absent {
+    0% {
+        background-color: #3a3a3a;
+    }
+    100% {
+        background-color: #424242;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Restart Button */
+#restart-btn {
+    background-color: #6aaa64;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    animation: slideInDown 0.6s ease-out;
+}
+
+#restart-btn:hover {
+    background-color: #7bb472;
+}
+
+#restart-btn:active {
+    transform: scale(0.98);
+}
